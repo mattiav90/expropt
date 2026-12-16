@@ -68,8 +68,10 @@ static double parse_yosys_info (std::string file, double *area)
 
 /*
  * Fill yosys_<profile>.sdc and yosys_<profile>.script for this
- * expression and run yosys on the generated script. With no -S the
- * profile is "default". The output goes to <v_out>.log, which
+ * expression and run yosys on the generated script. The profile is
+ * "default" unless synth.expropt.profile says otherwise.  A .ys script
+ * has no variables, so unlike genus these are filled in before the tool
+ * runs. The output goes to <v_out>.log, which
  * yosys_get_metric() and yosys_cleanup() read.
  */
 static bool yosys_run_profile (act_syn_info *s, const std::string &sdc_file)

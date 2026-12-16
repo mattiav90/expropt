@@ -1,4 +1,4 @@
-# yosys default profile: used when synth2 is run with no -S 
+# yosys "default" profile: used when synth.expropt.profile is not set
 
 read_verilog @VIN@
 synth -noabc -top @TOP@

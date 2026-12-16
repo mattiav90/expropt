@@ -8,13 +8,18 @@
  *     <profile_dir>/<engine>_<profile>.script synthesis script
  *     <profile_dir>/<engine>_<profile>.sdc    constraints
  *
- *  containing @NAME@ placeholders (NAME made of A-Z, 0-9, _) that are
- *  filled in for every expression block that gets synthesized.
+ *  An engine that can read a tcl file (genus) sources the variables
+ *  written by expr_profile_write_tcl_vars() and branches on them itself.
+ *  An engine whose script language has no variables (yosys .ys) instead
+ *  gets @NAME@ placeholders (NAME made of A-Z, 0-9, _) filled in by
+ *  expr_profile_instantiate() before the tool runs.  Both take their
+ *  values from cfg_vars[] in expr_profile.cc, so they cannot disagree.
  *
  *  The profile is selected with the configuration string
- *  synth.expropt.profile (synth2 -S <profile>); 
- *  the default profile if no profile is specified. 
- *  the template directory is synth.expropt.profile_dir, by default
+ *  synth.expropt.profile; "default" when that is unset.  There is no
+ *  command-line flag for it.
+ *
+ *  The template directory is synth.expropt.profile_dir, by default
  *  $ACT_HOME/conf/$ACT_TECH/expropt_profiles.
  *
  **************************************************************************
