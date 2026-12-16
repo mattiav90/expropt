@@ -34,8 +34,22 @@ std::string expr_profile_name ();
 std::string expr_profile_dir ();
 
 /* add the global settings from expropt.conf (LIB, LEF, QRC_*, TEMP_*, EFFORT, ...)
- * to vars as template placeholders, unset or "none" settings are left out. */
+ * to vars as template placeholders.  A setting that is unset or "none" gets
+ * its neutral value ("" or 0); it is not left out. */
 void expr_profile_config_vars (std::map<std::string, std::string> &vars);
+
+/* Register the default for every setting known to expropt.  Call this
+ * before anything reads the configuration. */
+void expr_profile_init_defaults ();
+
+/* Write every variable to out_file as tcl `set NAME {value}'.  One line
+ * for EVERY known setting, not just the ones that are set: an unset
+ * string becomes "" and an unset number becomes 0, so a tool script can
+ * branch on  if {$LEF ne ""}  and use only the variables it needs.
+ * Names in vars override the configuration; that is where the per-block
+ * values (VIN, VOUT, TOP, report paths) go. */
+bool expr_profile_write_tcl_vars (const std::map<std::string, std::string> &vars,
+                                  const std::string &out_file);
 
 
 /* Path of the template <dir>/<engine>_<profile>.<ext> */
